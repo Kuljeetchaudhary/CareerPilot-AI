@@ -15,7 +15,7 @@ from tools.resume_reader import extract_resume
 # --------------------------------------------------
 
 # jd_file_path = Path("./resumes/novabyte_python_backend_developer_jd.pdf")
-resume_file_path = Path("../resumes/Kuljeet_Resume (2).pdf")  #add your resume to resumes/ and then you are good to go 
+resume_file_path = Path("./resumes/Kuljeet_Resume (2).pdf")  #add your resume to resumes/ and then you are good to go 
 
 
 
