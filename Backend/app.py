@@ -264,15 +264,19 @@ def ask_LLm(question: str, candidate, jd: str | None = None,
 # --------------------------------------------------
 # CHAT API ROUTE
 # --------------------------------------------------
-
-candidate = extract_resume(resume_file_path)
+candidate = None
 @app.post("/chat")
 def chat(request: chatRequest):
+    global candidate
 
+    if candidate is None:
+        candidate = extract_resume(resume_file_path)
 
     answer_stream = ask_LLm(
         request.question,
-        candidate
+        candidate,
+        request.jd,
+        request.conversation_history
     )
 
     return StreamingResponse(
